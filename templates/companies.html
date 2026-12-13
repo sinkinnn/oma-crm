@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Yritykset</h1>
+
+<a href="{{ url_for('company_new') }}" class="btn btn-primary mb-3">
+    Lisää yritys
+</a>
+
+<form method="GET" action="{{ url_for('companies') }}" class="mb-4">
+    <div class="input-group">
+        <input type="text"
+               name="search"
+               class="form-control"
+               placeholder="Hae yritystä tai yhteyshenkilöä..."
+               value="{{ search }}">
+        <button type="submit" class="btn btn-dark">Hae</button>
+        <a href="{{ url_for('companies') }}" class="btn btn-secondary">Tyhjennä</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Yritys</th>
+            <th>Yrityksen puhelin</th>
+            <th>Yhteyshenkilö</th>
+            <th>Yhteyshenkilön sähköposti</th>
+            <th>Tila</th>
+            <th>Toiminnot</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for company in companies %}
+        <tr>
+            <td>
+    <a href="{{ url_for('company_detail', company_id=company.id) }}">
+        {{ company.name }}
+    </a>
+</td>
+            <td>{{ company.phone or '' }}</td>
+            <td>{{ company.contact_name or '' }}</td>
+            <td>{{ company.contact_email or '' }}</td>
+            <td>
+                {% if company.status == "Asiakas" %}
+                    <span class="badge bg-success">Asiakas</span>
+                {% elif company.status == "Entinen asiakas" %}
+                    <span class="badge bg-secondary">Entinen asiakas</span>
+                {% else %}
+                    <span class="badge bg-primary">Liidi</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('company_edit', company_id=company.id) }}">
+                    Muokkaa
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('company_delete', company_id=company.id) }}"
+                      style="display:inline;">
+                    <button type="submit"
+                            onclick="return confirm('Poistetaanko yritys?')">
+                        Poista
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">Yrityksiä ei löytynyt.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

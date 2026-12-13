@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    {% if company %}Muokkaa yritystä{% else %}Lisää uusi yritys{% endif %}
+</h1>
+
+<form method="POST">
+
+    <h3 class="mt-4">Yrityksen tiedot</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Yrityksen nimi *</label>
+        <input type="text" name="name" class="form-control"
+               value="{{ company.name if company else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Yrityksen sähköposti</label>
+        <input type="email" name="email" class="form-control"
+               value="{{ company.email if company else '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Yrityksen puhelin</label>
+        <input type="text" name="phone" class="form-control"
+               value="{{ company.phone if company else '' }}">
+    </div>
+
+    <hr>
+
+<hr>
+
+<h3 class="mt-4">Yrityksen tila</h3>
+
+<div class="mb-3">
+    <label class="form-label">Valitse yrityksen tila</label>
+    <select name="status" class="form-select">
+        {% for tila in tilat %}
+        <option value="{{ tila }}"
+            {% if company and company.status == tila %}selected{% endif %}>
+            {{ tila }}
+        </option>
+        {% endfor %}
+    </select>
+</div>
+
+    <h3 class="mt-4">Yhteyshenkilön tiedot</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Yhteyshenkilön nimi</label>
+        <input type="text" name="contact_name" class="form-control"
+               value="{{ company.contact_name if company else '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Yhteyshenkilön sähköposti</label>
+        <input type="email" name="contact_email" class="form-control"
+               value="{{ company.contact_email if company else '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Yhteyshenkilön puhelin</label>
+        <input type="text" name="contact_phone" class="form-control"
+               value="{{ company.contact_phone if company else '' }}">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Tallenna</button>
+    <a href="{{ url_for('companies') }}" class="btn btn-secondary">Peruuta</a>
+
+</form>
+
+{% endblock %}

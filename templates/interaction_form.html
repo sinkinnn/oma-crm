@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    {% if interaction %}Muokkaa yhteydenottoa{% else %}Lisää yhteydenotto{% endif %}
+</h1>
+
+<p>Yritys: <strong>{{ company.name }}</strong></p>
+
+<form method="POST">
+
+    <h3 class="mt-4">Yhteydenoton tiedot</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Yhteydenoton päivämäärä</label>
+        <input type="date" name="contact_date"
+               class="form-control"
+               value="{{ interaction.contact_date if interaction else '' }}"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Yhteydenoton tyyppi</label>
+        <select name="interaction_type" class="form-select" required>
+            <option value="">Valitse tyyppi</option>
+            {% for tyyppi in ["Puhelu", "Sähköposti", "Tapaaminen", "Muu"] %}
+            <option value="{{ tyyppi }}"
+                {% if interaction and interaction.interaction_type == tyyppi %}selected{% endif %}>
+                {{ tyyppi }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <hr>
+
+    <h3 class="mt-4">Keskustelun sisältö</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Mistä keskusteltiin?</label>
+        <textarea name="discussion" class="form-control" rows="3">{{ interaction.discussion if interaction else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mitä asiakas tarvitsee tai etsii?</label>
+        <textarea name="customer_needs" class="form-control" rows="3">{{ interaction.customer_needs if interaction else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mitä sovittiin?</label>
+        <textarea name="agreement" class="form-control" rows="3">{{ interaction.agreement if interaction else '' }}</textarea>
+    </div>
+
+    <hr>
+
+    <h3 class="mt-4">Jatkotoimenpiteet</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Mitkä ovat seuraavat toimenpiteet?</label>
+        <textarea name="next_steps" class="form-control" rows="3">{{ interaction.next_steps if interaction else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Milloin ollaan seuraavan kerran yhteydessä?</label>
+        <input type="date" name="next_contact_date"
+               class="form-control"
+               value="{{ interaction.next_contact_date if interaction else '' }}">
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Tallenna
+    </button>
+
+    <a href="{{ url_for('company_detail', company_id=company.id) }}"
+       class="btn btn-secondary">
+        Peruuta
+    </a>
+
+</form>
+
+{% endblock %}

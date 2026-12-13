@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ company.name }}</h1>
+
+<p><strong>Yrityksen sähköposti:</strong> {{ company.email or '-' }}</p>
+<p><strong>Yrityksen puhelin:</strong> {{ company.phone or '-' }}</p>
+<p><strong>Yhteyshenkilö:</strong> {{ company.contact_name or '-' }}</p>
+<p><strong>Yhteyshenkilön sähköposti:</strong> {{ company.contact_email or '-' }}</p>
+<p><strong>Yhteyshenkilön puhelin:</strong> {{ company.contact_phone or '-' }}</p>
+<p><strong>Tila:</strong> {{ company.status }}</p>
+
+<a href="{{ url_for('company_edit', company_id=company.id) }}"
+   class="btn btn-secondary">Muokkaa yritystä</a>
+
+<hr>
+
+<h2>Yhteydenottohistoria</h2>
+
+<a href="/companies/{{ company.id }}/interactions/new"
+   class="btn btn-primary mb-3">
+    + Lisää yhteydenotto
+</a>
+{% if interactions %}
+    {% for item in interactions %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>{{ item.contact_date or 'Päivämäärä puuttuu' }}</h5>
+                <p><strong>Tyyppi:</strong> {{ item.interaction_type or '-' }}</p>
+                <p><strong>Keskustelu:</strong> {{ item.discussion or '-' }}</p>
+                <p><strong>Asiakkaan tarpeet:</strong> {{ item.customer_needs or '-' }}</p>
+                <p><strong>Sovittiin:</strong> {{ item.agreement or '-' }}</p>
+                <p><strong>Seuraavat toimenpiteet:</strong> {{ item.next_steps or '-' }}</p>
+                <p><strong>Seuraava yhteydenotto:</strong> {{ item.next_contact_date or '-' }}</p>
+		<a href="/companies/{{ company.id }}/interactions/{{ item.id }}/edit"
+   class="btn btn-warning btn-sm">
+    Muokkaa
+</a>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Yritykselle ei ole vielä tallennettu yhteydenottoja.</p>
+{% endif %}
+
+<a href="{{ url_for('companies') }}" class="btn btn-outline-secondary">
+    Takaisin yrityslistaan
+</a>
+
+{% endblock %}
