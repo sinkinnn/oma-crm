@@ -7,7 +7,7 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "kehityksen-salainen-avain")
-DATABASE = os.getenv("DATABASE_NAME", "oma_crm.db")
+DATABASE = os.getenv("DATABASE_PATH", "oma_crm.db")
 
 TILAT = ["Liidi", "Asiakas", "Entinen asiakas"]
 
